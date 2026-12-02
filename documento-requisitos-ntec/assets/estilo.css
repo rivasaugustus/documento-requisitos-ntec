@@ -1,0 +1,82 @@
+/* Padrão visual dos documentos enviados ao cliente (references/padrao-visual.md).
+   As cores, as fontes e o rodapé (@page) entram pelo gerar_pdf.py antes deste arquivo. */
+
+html { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+body { margin: 0; font-family: 'NTec Sans', 'Fira Sans', Arial, sans-serif; color: var(--texto); font-size: 10.2pt; line-height: 1.5; background: #fff; }
+.mono, .etiqueta { font-family: 'NTec Mono', 'DejaVu Sans Mono', Menlo, monospace; }
+b, strong { font-weight: 600; }
+
+/* ---------------- Capa */
+.capa { width: 210mm; height: 297mm; box-sizing: border-box; background: var(--ancora); color: #fff;
+        padding: 24mm 22mm 20mm; display: flex; flex-direction: column; overflow: hidden; break-after: page; }
+.lockup { display: flex; align-items: center; gap: 6mm; height: 18mm; }
+.lockup img { display: block; max-height: 18mm; max-width: 62mm; }
+.lockup img.so-poli { max-height: 24mm; }
+.lockup .mais { font-weight: 300; font-size: 24pt; line-height: 1; color: var(--capa-claro); }
+.capa .rotulo { color: var(--acento-capa); font-weight: 600; letter-spacing: .08em; text-transform: uppercase; font-size: 9.5pt; margin-top: 74mm; }
+.capa h1 { font-size: 34pt; line-height: 1.1; font-weight: 700; margin: 4mm 0 5mm; max-width: 160mm; }
+.capa .sub { font-size: 13pt; line-height: 1.4; color: var(--capa-claro); max-width: 140mm; margin: 0; }
+.capa .rodape { margin-top: auto; font-size: 9.5pt; color: var(--capa-claro); line-height: 1.5; }
+.capa .rodape b { color: #fff; font-weight: 600; }
+
+/* ---------------- Sumário */
+.sumario-bloco { margin-bottom: 9mm; }
+.sumario-bloco h2 { font-size: 12pt; margin-bottom: 2mm; }
+.sumario { columns: 2; column-gap: 8mm; list-style: none; padding: 0; margin: 0; font-size: 9.6pt; }
+.sumario li { break-inside: avoid; padding: 1.3mm 0; border-bottom: .25mm solid var(--linha); }
+.sumario li.nivel2 { padding-left: 5mm; color: var(--texto2); }
+.sumario b { color: var(--destaque); margin-right: 1.5mm; font-weight: 600; }
+
+/* ---------------- Títulos e texto */
+.secao { break-before: page; }
+.secao.primeira { break-before: auto; }
+h2 { font-size: 18pt; color: var(--ancora); margin: 0 0 4mm; line-height: 1.2; font-weight: 700; break-after: avoid; }
+h2 .num { color: var(--destaque); margin-right: 2.4mm; }
+h3 { font-size: 12pt; color: var(--ancora); margin: 7mm 0 2.4mm; line-height: 1.25; font-weight: 700; break-after: avoid; }
+h3 .num { color: var(--destaque); margin-right: 2mm; font-weight: 600; }
+h2 + h3 { margin-top: 2mm; }
+h4 { font-size: 9pt; color: var(--destaque); margin: 4.5mm 0 1.8mm; text-transform: uppercase; letter-spacing: .06em; font-weight: 600; break-after: avoid; }
+p { margin: 0 0 2.6mm; orphans: 3; widows: 3; }
+p.rotulado b:first-child { color: var(--ancora); }
+p.intro { color: var(--texto2); font-size: 10.8pt; }
+
+/* ---------------- Superfície (pílulas) */
+.superficie { margin: 0 0 3mm; font-size: 8.6pt; color: var(--texto2); break-after: avoid; }
+.pilula { display: inline-block; font-size: 7.8pt; font-weight: 600; border-radius: 4mm; padding: .5mm 2.4mm; margin-left: 1.4mm;
+          white-space: nowrap; background: var(--destaque-claro); color: var(--destaque); }
+
+/* ---------------- Itens de requisito */
+ul.itens { list-style: none; padding: 0; margin: 0 0 3mm; }
+ul.itens > li { display: grid; grid-template-columns: 19mm 1fr; column-gap: 2.4mm; padding: 1.5mm 0; border-bottom: .25mm solid var(--linha); break-inside: avoid; }
+ul.itens > li:last-child { border-bottom: 0; }
+ul.itens > li.sem-tag { grid-template-columns: 3mm 1fr; }
+ul.itens > li.sem-tag::before { content: ""; width: 1.3mm; height: 1.3mm; border-radius: 50%; background: var(--destaque); margin-top: 2.1mm; }
+.etiqueta { justify-self: start; align-self: start; font-size: 7.6pt; font-weight: 700; color: var(--destaque); background: var(--destaque-claro);
+            border-radius: 1.2mm; padding: .5mm 1.6mm; margin-top: .5mm; white-space: nowrap; letter-spacing: .01em; }
+.etiqueta.sid { color: var(--ancora); background: var(--fundo-suave); box-shadow: inset 0 0 0 .25mm var(--linha); }
+.etiqueta.rn { color: var(--acento-texto); background: var(--acento-claro); }
+.etiqueta.hard { color: var(--texto2); background: var(--fundo-suave); }
+
+/* Item com sub-itens (fluxo de dados, integração): caixa lateral de apoio */
+ul.itens > li.com-sub .corpo-item > .detalhe { margin-top: 1.6mm; border-left: 1.2mm solid var(--apoio); background: var(--fundo-suave);
+                                              border-radius: 0 1.5mm 1.5mm 0; padding: 1.8mm 3.4mm; }
+.detalhe .linha { display: grid; grid-template-columns: 27mm 1fr; column-gap: 2mm; padding: .5mm 0; font-size: 9.6pt; }
+.detalhe .linha.sem-rotulo { grid-template-columns: 1fr; }
+.detalhe .linha b { color: var(--ancora); }
+
+/* Notas e abreviaturas */
+dl.notas { margin: 0 0 4mm; display: grid; grid-template-columns: 22mm 1fr; border-top: .25mm solid var(--linha); }
+dl.notas dt, dl.notas dd { margin: 0; padding: 1.5mm 0; border-bottom: .25mm solid var(--linha); break-inside: avoid; }
+dl.notas dt { padding-right: 2mm; }
+dl.notas dt .etiqueta { margin-top: 0; }
+
+/* Exclusões */
+ol.exclusoes { list-style: none; counter-reset: ex; padding: 0; margin: 0 0 4mm; }
+ol.exclusoes > li { counter-increment: ex; display: grid; grid-template-columns: 8mm 1fr; padding: 1.8mm 0; border-bottom: .25mm solid var(--linha); break-inside: avoid; }
+ol.exclusoes > li::before { content: counter(ex, decimal-leading-zero); color: var(--destaque); font-weight: 600; font-size: 9pt; padding-top: .3mm; }
+ol.exclusoes > li b:first-child { color: var(--ancora); }
+.caixa { border-left: 1.2mm solid var(--apoio); background: var(--fundo-suave); padding: 2.6mm 4mm; margin: 3mm 0 4mm;
+         border-radius: 0 1.5mm 1.5mm 0; break-inside: avoid; }
+.caixa.nota { border-left-color: var(--acento); background: var(--acento-claro); font-size: 9.6pt; }
+.caixa p:last-child { margin-bottom: 0; }
+.caixa .titulo-caixa { font-size: 8pt; text-transform: uppercase; letter-spacing: .06em; font-weight: 600; color: var(--acento-texto); margin-bottom: 1.2mm; }
