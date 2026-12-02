@@ -45,6 +45,8 @@ MARCADORES_PROIBIDOS = [
     (r"(?i)\[(?:Fathom|Granola|transcri|chat\]|doc:|AT\b|Aprof)", "tag de fonte"),
     # Sensível a maiúsculas de propósito: "Todo usuário" é palavra comum.
     (r"\bTODO\b|\bTBD\b", "pendência (TODO/TBD)"),
+    # Premissa assumida no lugar de definição: vira pergunta ao CN, não texto de contrato.
+    (r"(?i)\b(presume-se|assume-se|sup[oõ]e-se|considera-se que|parte-se do pressuposto|premissa)", "premissa assumida"),
 ]
 
 # Sintaxe fora do dialeto. Não há --forcar para isto: asterisco, barra ou
@@ -63,11 +65,6 @@ SINTAXE_FORA_DO_DIALETO = [
     (r"(^|[\s(])_[^_\s][^_]*_(?=$|[\s).,;:!?])", "itálico com '_': não suportado"),
 ]
 
-TAGS = {
-    "A(cli)D": "acd",
-    "SID": "sid",
-    "Hardcoded": "hard",
-}
 CLAUSULAS_FIXAS = ("integrações não citadas", "funcionalidades não descritas")
 
 
@@ -148,15 +145,9 @@ def ancora_id(num, titulo):
 
 
 def render_item(texto, subs):
-    m = re.match(r"^\*\*(A\(cli\)D|SID|Hardcoded|RN-\d+)\*\*\s*(.*)$", texto)
-    if m:
-        tag, resto = m.group(1), m.group(2)
-        classe = "rn" if tag.startswith("RN-") else TAGS[tag]
-        cab = f'<span class="etiqueta {classe}">{html.escape(tag)}</span>'
-        li_classe = ""
-    else:
-        resto, cab, li_classe = texto, "", "sem-tag"
-    corpo = inline(resto)
+    """Item de requisito: marcador, sigla (A(cli)D, SID, RN, Hardcoded) em negrito e o texto."""
+    corpo = inline(texto)
+    classe = ""
     if subs:
         linhas = []
         for s in subs:
@@ -166,9 +157,8 @@ def render_item(texto, subs):
             else:
                 linhas.append(f'<div class="linha sem-rotulo"><span>{inline(s)}</span></div>')
         corpo += f'<div class="detalhe">{"".join(linhas)}</div>'
-        li_classe = (li_classe + " com-sub").strip()
-    classe_attr = f' class="{li_classe}"' if li_classe else ""
-    return f"<li{classe_attr}>{cab}<div class=\"corpo-item\">{corpo}</div></li>"
+        classe = ' class="com-sub"'
+    return f'<li{classe}><div class="corpo-item">{corpo}</div></li>'
 
 
 def render_lista(itens, modo):
@@ -177,7 +167,7 @@ def render_lista(itens, modo):
         for texto, _ in itens:
             limpo = texto.replace("**", "")
             termo, _, defin = limpo.partition(":")
-            partes.append(f'<dt><span class="etiqueta">{html.escape(termo.strip())}</span></dt>'
+            partes.append(f'<dt><b>{html.escape(termo.strip())}</b></dt>'
                           f"<dd>{inline(defin.strip())}</dd>")
         return f'<dl class="notas">{"".join(partes)}</dl>'
     if modo == "exclusoes":

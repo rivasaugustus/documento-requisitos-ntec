@@ -38,9 +38,9 @@ Este escopo NÃO contempla os seguintes itens:
 |---|---|
 | `# 1. Visão Geral` | Título de seção (número na cor de destaque), em página nova. A primeira seção divide a página com o sumário. |
 | `## 2.1. Nome` | Título de módulo e entrada no sumário. |
-| `### Rótulo` | Rótulo pequeno em caixa alta. `### Notas e Abreviaturas` transforma a lista seguinte em glossário. |
+| `### Rótulo` | Rótulo pequeno em caixa alta. `### Notas e Abreviaturas` transforma a lista seguinte em glossário (termo em negrito à esquerda). |
 | `**Superfície:** app mobile e painel web.` | "Superfície" seguida de uma pílula por superfície (separe por vírgula ou "e"). |
-| `- **A(cli)D** ...`, `- **SID** ...`, `- **RN-01** ...`, `- **Hardcoded** ...` | Linha com etiqueta à esquerda (cada tipo com uma cor) e o texto à direita. |
+| `- **A(cli)D** ...`, `- **SID** ...`, `- **RN-01** ...`, `- **Hardcoded** ...` | Item com marcador, a sigla em negrito e o texto, separado do próximo por um fio fino. |
 | Item seguido de sub-itens `  - **Origem:** ...` | O item ganha uma caixa lateral com os rótulos (Origem, Processamento, Destino; Sentido, Dados, Meio) em coluna. |
 | `**Rótulo:** texto` como parágrafo | Parágrafo com o rótulo em negrito na cor âncora. |
 | Itens da seção de Exclusões | Lista numerada 01, 02... As duas cláusulas fixas saem juntas numa caixa "Cláusulas gerais". |

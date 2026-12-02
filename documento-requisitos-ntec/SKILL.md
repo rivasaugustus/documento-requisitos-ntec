@@ -4,7 +4,7 @@ description: Redige o Documento de Requisitos de produto do NTec (Poli Júnior),
 compatibility: Precisa de Python 3 com Pillow e de Chrome, Chromium ou Edge para gerar o PDF. Conectores do Fathom e do Granola são opcionais (sem eles, use transcrições coladas).
 metadata:
   author: NTec Poli Júnior
-  version: 2.0.0
+  version: 2.1.0
 ---
 
 # Documento de Requisitos — NTec Poli Júnior
@@ -23,6 +23,7 @@ Entra tudo o que foi discutido e muda o tamanho do projeto, com precisão sufici
 - **O que "todo sistema tem" não é fonte.** Recuperação de senha, e-mail, exportar Excel, dashboard, auditoria e modo escuro só entram se foram discutidos. Se parecerem necessários, viram pergunta no Passo 3.
 - **Contradição não se resolve em silêncio.** A reunião mais recente só prevalece se revisou o ponto de forma explícita. Fora disso, pergunte.
 - **Reunião só do time não cria escopo**, e **protótipo não é fonte por si só**: só entra o que o cliente pediu, aprovou ou validou numa reunião ou no chat.
+- **Indefinição que afeta o escopo: avise o CN, nunca assuma.** Se algo não está bem definido nas fontes e a resposta muda o escopo, o tamanho ou o que o contrato obriga, não preencha com premissa, padrão de mercado, "o mais comum" nem "o mais provável". Avise o CN, diga o que está indefinido e o que muda conforme a resposta, e espere. O documento nunca leva uma premissa ("presume-se", "considera-se que") no lugar de uma definição.
 - **Com lacuna, não há PDF**, nem versão parcial.
 - **Nada interno chega ao PDF**: nem tag de fonte, nem "⚠", nem "a confirmar". As fontes vão só no chat.
 
@@ -54,6 +55,8 @@ Consulte `references/criterios-dimensionamento.md` para os exemplos de fica/sai,
 
 Lacuna é algo necessário para dimensionar que as fontes não respondem: o meio de uma integração, uma parte de um fluxo de dados, um perfil sem dizer o que faz, a superfície de um módulo, um termo sem o mecanismo, ambiente indefinido, volume que muda a arquitetura, contradição ou derivação duvidosa. **A logo do cliente, se faltar, entra nesta lista**: peça em PNG, de preferência com fundo transparente ou na versão branca.
 
+Na dúvida se algo é lacuna, trate como lacuna: perguntar custa uma mensagem; uma premissa errada vira obrigação no contrato ou semana não cobrada. Não resolva a lacuna escolhendo a opção mais simples, a mais comum ou a que "o cliente provavelmente quer".
+
 Havendo lacuna, mande no chat uma lista numerada e curta, agrupada por tema. Cada pergunta diz em poucas palavras por que muda o dimensionamento, e a mensagem para aí. A resposta vira fonte (chat). "Deixa de fora" ou "o cliente não definiu": o item não entra, e vai para as Exclusões se o cliente poderia presumir que está incluso. "Não tem logo": `logo_cliente: nenhuma`, e a capa sai só com a Poli Júnior.
 
 Sem lacuna, siga direto, sem pedir confirmação.
@@ -72,6 +75,7 @@ Teto de 10 páginas de miolo, só para projeto muito grande. Pequeno: 3 a 4; mé
 Releia o markdown item por item e diga, para cada um, **qual é a fonte**. Não pergunte "isso bate com o que o cliente falou?", porque essa pergunta sempre responde sim.
 
 - Tem fonte: mantém. Deriva em um passo de algo com fonte: mantém. Nenhuma das duas: sai.
+- Item que só está no documento porque você supôs como seria (volume, canal, sentido, perfil, superfície): não é fonte. Tire e pergunte ao CN, voltando ao Passo 3.
 - Confira também: todo módulo declara a superfície; todo fluxo tem origem, processamento e destino; toda integração tem sentido, dados e meio; nenhum termo aparece sem mecanismo; nenhuma exclusão contradiz um requisito.
 
 ## Passo 6 — Gerar e conferir o PDF
@@ -118,7 +122,7 @@ Feche com duas linhas:
 
 | Sintoma | O que fazer |
 |---|---|
-| Código 2 (marcador interno) | Tire a tag de fonte, o "⚠" ou o "a confirmar" do texto. Não use `--forcar` em documento que vai ao cliente. |
+| Código 2 (marcador interno) | Tire a tag de fonte, o "⚠", o "a confirmar" ou a premissa ("presume-se", "considera-se que") do texto. Premissa vira pergunta ao CN. Não use `--forcar` em documento que vai ao cliente. |
 | Código 3 (sintaxe fora do dialeto) | Reescreva as linhas apontadas conforme `references/formato-markdown.md`. Não existe `--forcar` para isso. |
 | Código 4 (Chrome não encontrado) | O HTML ficou pronto ao lado do markdown. Diga ao usuário que abra no Chrome e salve como PDF com "Gráficos de plano de fundo" ligado, ou defina `CHROME_PATH`. |
 | Código 5 (logo) | Falta `logo_cliente` no front matter ou o arquivo não existe na pasta do markdown. |

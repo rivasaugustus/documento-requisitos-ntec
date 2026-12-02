@@ -3,7 +3,7 @@
 
 html { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
 body { margin: 0; font-family: 'NTec Sans', 'Fira Sans', Arial, sans-serif; color: var(--texto); font-size: 10.2pt; line-height: 1.5; background: #fff; }
-.mono, .etiqueta { font-family: 'NTec Mono', 'DejaVu Sans Mono', Menlo, monospace; }
+.mono { font-family: 'NTec Mono', 'DejaVu Sans Mono', Menlo, monospace; }
 b, strong { font-weight: 600; }
 
 /* ---------------- Capa */
@@ -47,15 +47,10 @@ p.intro { color: var(--texto2); font-size: 10.8pt; }
 
 /* ---------------- Itens de requisito */
 ul.itens { list-style: none; padding: 0; margin: 0 0 3mm; }
-ul.itens > li { display: grid; grid-template-columns: 19mm 1fr; column-gap: 2.4mm; padding: 1.5mm 0; border-bottom: .25mm solid var(--linha); break-inside: avoid; }
+ul.itens > li { display: grid; grid-template-columns: 4mm 1fr; padding: 1.4mm 0; border-bottom: .25mm solid var(--linha); break-inside: avoid; }
 ul.itens > li:last-child { border-bottom: 0; }
-ul.itens > li.sem-tag { grid-template-columns: 3mm 1fr; }
-ul.itens > li.sem-tag::before { content: ""; width: 1.3mm; height: 1.3mm; border-radius: 50%; background: var(--destaque); margin-top: 2.1mm; }
-.etiqueta { justify-self: start; align-self: start; font-size: 7.6pt; font-weight: 700; color: var(--destaque); background: var(--destaque-claro);
-            border-radius: 1.2mm; padding: .5mm 1.6mm; margin-top: .5mm; white-space: nowrap; letter-spacing: .01em; }
-.etiqueta.sid { color: var(--ancora); background: var(--fundo-suave); box-shadow: inset 0 0 0 .25mm var(--linha); }
-.etiqueta.rn { color: var(--acento-texto); background: var(--acento-claro); }
-.etiqueta.hard { color: var(--texto2); background: var(--fundo-suave); }
+ul.itens > li::before { content: ""; width: 1.3mm; height: 1.3mm; border-radius: 50%; background: var(--destaque); margin-top: 2.1mm; }
+ul.itens > li .corpo-item > b:first-child { color: var(--texto); font-weight: 700; }
 
 /* Item com sub-itens (fluxo de dados, integração): caixa lateral de apoio */
 ul.itens > li.com-sub .corpo-item > .detalhe { margin-top: 1.6mm; border-left: 1.2mm solid var(--apoio); background: var(--fundo-suave);
@@ -65,10 +60,9 @@ ul.itens > li.com-sub .corpo-item > .detalhe { margin-top: 1.6mm; border-left: 1
 .detalhe .linha b { color: var(--ancora); }
 
 /* Notas e abreviaturas */
-dl.notas { margin: 0 0 4mm; display: grid; grid-template-columns: 22mm 1fr; border-top: .25mm solid var(--linha); }
+dl.notas { margin: 0 0 4mm; display: grid; grid-template-columns: 24mm 1fr; border-top: .25mm solid var(--linha); }
 dl.notas dt, dl.notas dd { margin: 0; padding: 1.5mm 0; border-bottom: .25mm solid var(--linha); break-inside: avoid; }
 dl.notas dt { padding-right: 2mm; }
-dl.notas dt .etiqueta { margin-top: 0; }
 
 /* Exclusões */
 ol.exclusoes { list-style: none; counter-reset: ex; padding: 0; margin: 0 0 4mm; }

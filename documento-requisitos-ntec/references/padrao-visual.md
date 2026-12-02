@@ -24,9 +24,9 @@ Quatro cores de marca e neutros, cada uma com um papel fixo:
 | Papel | Onde aparece no documento de requisitos |
 |---|---|
 | Âncora | fundo da capa, títulos de seção e de módulo, rótulos em negrito |
-| Destaque | números de seção, sumário, etiquetas A(cli)D, pílulas de superfície, numeração das exclusões |
+| Destaque | números de seção, sumário, marcadores dos itens, pílulas de superfície, numeração das exclusões |
 | Apoio | borda da caixa de fluxo de dados e de integração |
-| Acento | rótulo "DOCUMENTO DE REQUISITOS" na capa, etiqueta RN e caixa das cláusulas gerais. Só isso. |
+| Acento | rótulo "DOCUMENTO DE REQUISITOS" na capa e caixa das cláusulas gerais. Só isso. |
 | Neutros | texto (quase-preto tingido), texto secundário, linhas e fundos suaves, todos puxados para a cor da marca |
 
 Como o `scripts/paleta.py` escolhe as cores a partir da logo do cliente:
@@ -54,8 +54,8 @@ Formatos aceitos: PNG com fundo transparente (melhor), PNG ou JPG com fundo bran
 
 ## Tipografia
 
-- Fira Sans em tudo (pesos 400, 500, 600, 700) e uma mono (DejaVu Sans Mono) só nas etiquetas. As fontes estão em `assets/fonts/`, então o PDF sai igual em qualquer máquina.
-- Escala: título da capa 34 pt · seção 18 pt · módulo 12 pt · corpo 10,2 pt · caixas 9,6 pt · etiquetas e pílulas 7,6 a 7,8 pt · rodapé 7,8 pt.
+- Fira Sans em tudo (pesos 400, 500, 600, 700). As siglas A(cli)D, SID, RN e Hardcoded vão só em negrito, sem caixa nem cor de fundo. As fontes estão em `assets/fonts/`, então o PDF sai igual em qualquer máquina.
+- Escala: título da capa 34 pt · seção 18 pt · módulo 12 pt · corpo 10,2 pt · caixas 9,6 pt · pílulas 7,8 pt · rodapé 7,8 pt.
 
 ## Página e espaço
 
@@ -69,7 +69,7 @@ Formatos aceitos: PNG com fundo transparente (melhor), PNG ou JPG com fundo bran
 | Componente | Uso no documento |
 |---|---|
 | Título de seção | número em destaque, texto em âncora |
-| Etiqueta | A(cli)D, SID, RN e Hardcoded no início de cada item, em mono, cada tipo com uma cor |
+| Item de requisito | marcador, sigla em negrito (A(cli)D, SID, RN, Hardcoded) e texto, com fio fino entre itens |
 | Pílula | superfície de cada módulo |
 | Caixa lateral (apoio) | detalhe de fluxo de dados e de integração |
 | Caixa lateral (acento) | cláusulas gerais, no fim das Exclusões |
@@ -81,7 +81,7 @@ Linhas de 0,25 a 0,3 mm, cantos de 1,2 a 2 mm, nenhuma sombra.
 ## Checklist antes de enviar
 
 - [ ] As cores são as do cliente (ou as da Poli Júnior, quando não há logo), e cada uma mantém o mesmo papel no documento inteiro.
-- [ ] O acento aparece pouco: rótulo da capa, RNs e cláusulas gerais.
+- [ ] O acento aparece pouco: rótulo da capa e cláusulas gerais.
 - [ ] As logos aparecem inteiras e legíveis na capa.
 - [ ] Capa cheia na cor âncora. Miolo branco.
 - [ ] Cada seção começa em página nova.

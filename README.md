@@ -26,6 +26,11 @@ documento-requisitos-ntec/
     └── fonts/                     # Fira Sans e DejaVu Sans Mono (subconjunto latino)
 ```
 
+## O que mudou na 2.1.0
+
+- Siglas A(cli)D, SID, RN e Hardcoded só em negrito, sem etiquetas coloridas.
+- Regra reforçada: indefinição que afeta o escopo vira aviso ao CN, nunca premissa; o script recusa "presume-se", "considera-se que" e afins.
+
 ## O que mudou na 2.0.0 (dez/2026)
 
 - PDF gerado de HTML pelo Chrome headless, no padrão visual de documentos para cliente: capa cheia na cor âncora do cliente com o lockup **logo do cliente + logo da Poli Júnior**, miolo branco, sumário, etiquetas A(cli)D/SID/RN, pílulas de superfície, caixas de fluxo e integração, rodapé com `n / total`.
