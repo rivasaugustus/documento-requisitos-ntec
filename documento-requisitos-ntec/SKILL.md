@@ -1,10 +1,10 @@
 ---
 name: documento-requisitos-ntec
-description: Redige o Documento de Requisitos de produto do NTec (Poli Júnior), anexo de contrato que sustenta o dimensionamento, a partir das reuniões no Fathom e no Granola (ou transcrições coladas), do chat e do material enviado. Segue o template do núcleo (Visão Geral, Requisitos Funcionais A(cli)D/SID por módulo, Não Funcionais, Exclusões Explícitas) e entrega o PDF "[Requisitos] {projeto}" no padrão visual de documentos para cliente, com a cor e a logo do cliente + a logo da Poli Júnior na capa; no chat, perfis, funcionalidades, integrações, inventário para dimensionamento e pontos para a imersão. Use quando pedirem documento de requisitos, requisitos de produto, DR, especificação funcional, levantamento de requisitos ou anexo de contrato, ou disserem "monta os requisitos da [empresa]", "escreve o doc de requisitos" ou "transforma as reuniões em requisitos", mesmo sem citar template ou PDF. Não estima prazo nem preço (isso é dimensionamento-ntec, que roda depois).
+description: Redige o Documento de Requisitos de produto do NTec (Poli Júnior), anexo de contrato que sustenta o dimensionamento, a partir das reuniões no Fathom e no Granola (ou transcrições coladas), do chat e do material enviado. Segue o template do núcleo (Visão Geral, Requisitos Funcionais A(cli)D/SID por módulo, Não Funcionais, Exclusões Explícitas) e entrega o PDF "[Requisitos] {empresa} + Poli Júnior" no padrão visual de documentos para cliente, com a cor e a logo do cliente + a logo da Poli Júnior na capa; no chat, perfis, funcionalidades, integrações, inventário para dimensionamento e pontos para a imersão. Use quando pedirem documento de requisitos, requisitos de produto, DR, especificação funcional, levantamento de requisitos ou anexo de contrato, ou disserem "monta os requisitos da [empresa]", "escreve o doc de requisitos" ou "transforma as reuniões em requisitos", mesmo sem citar template ou PDF. Não estima prazo nem preço (isso é dimensionamento-ntec, que roda depois).
 compatibility: Precisa de Python 3 com Pillow e de Chrome, Chromium ou Edge para gerar o PDF. Conectores do Fathom e do Granola são opcionais (sem eles, use transcrições coladas).
 metadata:
   author: NTec Poli Júnior
-  version: 2.1.1
+  version: 2.2.0
 ---
 
 # Documento de Requisitos — NTec Poli Júnior
@@ -86,7 +86,7 @@ python <pasta-desta-skill>/scripts/gerar_pdf.py <pasta-de-trabalho>/{projeto}.md
 
 `<pasta-desta-skill>` é a pasta deste SKILL.md. A pasta que o usuário vê é `/mnt/user-data/outputs` no claude.ai (o padrão, se ela existir) ou a pasta da tarefa em outro ambiente.
 
-O script monta a capa (cor âncora do cliente, logo do cliente + logo da Poli Júnior), o sumário, o miolo e o rodapé, converte pelo Chrome headless e imprime páginas, paleta e avisos. Ele grava prévias PNG em `<pasta-de-trabalho>/previa/`. **Abra as prévias e folheie todas**, conferindo:
+O PDF sai com o título **"[Requisitos] {empresa} + Poli Júnior"** (o `cliente` do front matter), que é o nome do arquivo e o rodapé das páginas. O script monta a capa (cor âncora do cliente, logo do cliente + logo da Poli Júnior), o sumário, o miolo e o rodapé, converte pelo Chrome headless e imprime páginas, paleta e avisos. Ele grava prévias PNG em `<pasta-de-trabalho>/previa/`. **Abra as prévias e folheie todas**, conferindo:
 
 - a capa: logos inteiras e legíveis, título sem quebra estranha;
 - títulos sozinhos no pé da página e páginas com sobra causada por bloco empurrado (o script também avisa);

@@ -45,6 +45,7 @@ Logo sem cor (preta, branca, cinza) ou ausente: paleta da Poli Júnior (âncora 
 - Página cheia, sem margem, com fundo na cor âncora.
 - No alto à esquerda, o lockup **[logo do cliente] + [logo da Poli Júnior]**, as duas em branco, na mesma altura (18 mm), separadas por um "+" em tom claro. Sem logo do cliente, só a da Poli Júnior.
 - No terço central: rótulo "DOCUMENTO DE REQUISITOS" em acento, título (nome do projeto) em 34 pt e subtítulo em tom claro.
+- Título do output (nome do arquivo e rodapé das páginas): "[Requisitos] {empresa} + Poli Júnior".
 - Rodapé da capa: "Elaborado por NTec · Poli Júnior" e "Para {cliente} · {mês de ano}".
 - Sem grafismo inventado: só o bloco de cor com boa tipografia.
 

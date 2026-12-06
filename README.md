@@ -1,6 +1,6 @@
 # documento-requisitos-ntec
 
-Skill do NTec (Poli Júnior) que redige o **Documento de Requisitos** de produto, o anexo de contrato que sustenta o dimensionamento, a partir das reuniões no Fathom e no Granola, do chat e do material enviado. Gera o PDF `[Requisitos] {projeto}` no padrão visual de documentos para cliente.
+Skill do NTec (Poli Júnior) que redige o **Documento de Requisitos** de produto, o anexo de contrato que sustenta o dimensionamento, a partir das reuniões no Fathom e no Granola, do chat e do material enviado. Gera o PDF `[Requisitos] {empresa} + Poli Júnior` no padrão visual de documentos para cliente.
 
 ## Instalar
 
@@ -25,6 +25,10 @@ documento-requisitos-ntec/
     ├── logo-polijunior.png
     └── fonts/                     # Fira Sans e DejaVu Sans Mono (subconjunto latino)
 ```
+
+## O que mudou na 2.2.0
+
+- Título do output: "[Requisitos] {empresa} + Poli Júnior" (nome do arquivo, título do HTML e rodapé das páginas).
 
 ## O que mudou na 2.1.1
 

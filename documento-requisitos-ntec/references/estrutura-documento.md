@@ -15,9 +15,9 @@ Usado no Passo 4. O script cuida da capa, das cores, do sumário e do rodapé; a
 
 | Campo | Obrigatório | O que vai |
 |---|---|---|
-| `projeto` | sim | Nome do produto, se ele foi usado nas reuniões; senão, o nome da empresa. Vira o título da capa e o nome do arquivo. |
+| `projeto` | sim | Nome do produto, se ele foi usado nas reuniões; senão, o nome da empresa. Vira o título da capa. |
 | `subtitulo` | sim | Uma linha que descreve a solução ("Portal de Gestão de Compras"). |
-| `cliente` | sim | Nome da empresa como o cliente escreve. Vai na capa e no rodapé. |
+| `cliente` | sim | Nome da empresa como o cliente escreve. Vai na capa e no título do output: "[Requisitos] {cliente} + Poli Júnior" (nome do arquivo e rodapé). |
 | `logo_cliente` | sim | Arquivo da logo, relativo à pasta do markdown, ou `nenhuma` quando o CN confirmou que não tem. |
 | `cores` | não | Só quando o CN passou as cores da marca ou pediu ajuste: `destaque=#007A9E, acento=#C3CC25`. Papéis: `ancora`, `destaque`, `apoio`, `acento`. |
 | `data` | não | Padrão: mês e ano atuais ("dezembro de 2026"). |

@@ -45,4 +45,4 @@ Este escopo NÃO contempla os seguintes itens:
 | `**Rótulo:** texto` como parágrafo | Parágrafo com o rótulo em negrito na cor âncora. |
 | Itens da seção de Exclusões | Lista numerada 01, 02... As duas cláusulas fixas saem juntas numa caixa "Cláusulas gerais". |
 
-A capa, o sumário, o rodapé (`[Requisitos] Projeto · Cliente · NTec Poli Júnior · n / total`) e as cores são automáticos.
+A capa, o sumário, o rodapé (`[Requisitos] {empresa} + Poli Júnior · n / total`), o nome do arquivo e as cores são automáticos.

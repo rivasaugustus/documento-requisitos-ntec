@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Gera o PDF "[Requisitos] {projeto}" a partir do markdown restrito da skill.
+"""Gera o PDF "[Requisitos] {empresa} + Poli Júnior" a partir do markdown restrito da skill.
 
 Monta um HTML no padrão visual dos documentos do NTec (capa na cor âncora do
 cliente com as logos do cliente e da Poli Júnior, miolo branco, rodapé com
@@ -258,6 +258,11 @@ def montar_corpo(corpo):
     return "\n".join(out), sumario, titulos
 
 
+def titulo_documento(meta):
+    """Título do output: nome do arquivo, título do HTML e rodapé das páginas."""
+    return f"[Requisitos] {meta['cliente']} + Poli Júnior"
+
+
 def css_string(s):
     return '"' + s.replace("\\", "\\\\").replace('"', '\\"') + '"'
 
@@ -274,7 +279,7 @@ def montar_html(meta, corpo_md, paleta, logos):
          f"@font-face {{ font-family: 'NTec Mono'; font-weight: 600 700; src: url('{url('DejaVuSansMono-Bold.ttf')}'); }}\n")
 
     variaveis = "\n".join(f"  --{k.replace('_', '-')}: {v};" for k, v in paleta.items())
-    rodape = f"[Requisitos] {meta['projeto']} · {meta['cliente']} · NTec Poli Júnior"
+    rodape = titulo_documento(meta)
     pagina = f"""
 @page {{
   size: A4; margin: 18mm 16mm 20mm;
@@ -308,7 +313,7 @@ def montar_html(meta, corpo_md, paleta, logos):
 
     doc = f"""<!DOCTYPE html>
 <html lang="pt-BR"><head><meta charset="utf-8">
-<title>[Requisitos] {html.escape(meta['projeto'])}</title>
+<title>{html.escape(titulo_documento(meta))}</title>
 <style>
 {font_face}
 :root {{
@@ -474,7 +479,7 @@ def main():
         logos["cliente"] = pal.logo_branca_data_uri(logo_cliente)[0]
 
     documento, titulos = montar_html(meta, corpo, paleta, logos)
-    nome = f"[Requisitos] {meta['projeto']}".replace("/", "-")
+    nome = titulo_documento(meta).replace("/", "-")
     html_path = os.path.join(pasta_md, nome + ".html")
     open(html_path, "w", encoding="utf-8").write(documento)
 
