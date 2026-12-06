@@ -26,6 +26,10 @@ documento-requisitos-ntec/
     └── fonts/                     # Fira Sans e DejaVu Sans Mono (subconjunto latino)
 ```
 
+## O que mudou na 2.1.1
+
+- A skill é insumo da dimensionamento-ntec (antes apontava para a validacao-tecnica-ntec).
+
 ## O que mudou na 2.1.0
 
 - Siglas A(cli)D, SID, RN e Hardcoded só em negrito, sem etiquetas coloridas.

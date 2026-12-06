@@ -41,7 +41,7 @@ MARCADORES_PROIBIDOS = [
     (r"⚠", "símbolo de alerta"),
     (r"(?i)\ba confirmar\b", "'a confirmar'"),
     # Tags de fonte do chat ([Fathom · ...], [Granola · ...], [transcrição · ...],
-    # [chat], [doc: ...]) e as da validação técnica ([AT ...], [Aprof ...]).
+    # [chat], [doc: ...]) e as do dimensionamento ([AT ...], [Aprof ...]).
     (r"(?i)\[(?:Fathom|Granola|transcri|chat\]|doc:|AT\b|Aprof)", "tag de fonte"),
     # Sensível a maiúsculas de propósito: "Todo usuário" é palavra comum.
     (r"\bTODO\b|\bTBD\b", "pendência (TODO/TBD)"),

@@ -1,17 +1,17 @@
 ---
 name: documento-requisitos-ntec
-description: Redige o Documento de Requisitos de produto do NTec (Poli Júnior), anexo de contrato que sustenta o dimensionamento, a partir das reuniões no Fathom e no Granola (ou transcrições coladas), do chat e do material enviado. Segue o template do núcleo (Visão Geral, Requisitos Funcionais A(cli)D/SID por módulo, Não Funcionais, Exclusões Explícitas) e entrega o PDF "[Requisitos] {projeto}" no padrão visual de documentos para cliente, com a cor e a logo do cliente + a logo da Poli Júnior na capa; no chat, perfis, funcionalidades, integrações, inventário para dimensionamento e pontos para a imersão. Use quando pedirem documento de requisitos, requisitos de produto, DR, especificação funcional, levantamento de requisitos ou anexo de contrato, ou disserem "monta os requisitos da [empresa]", "escreve o doc de requisitos" ou "transforma as reuniões em requisitos", mesmo sem citar template ou PDF. Não estima prazo nem preço (isso é validacao-tecnica-ntec, que roda depois).
+description: Redige o Documento de Requisitos de produto do NTec (Poli Júnior), anexo de contrato que sustenta o dimensionamento, a partir das reuniões no Fathom e no Granola (ou transcrições coladas), do chat e do material enviado. Segue o template do núcleo (Visão Geral, Requisitos Funcionais A(cli)D/SID por módulo, Não Funcionais, Exclusões Explícitas) e entrega o PDF "[Requisitos] {projeto}" no padrão visual de documentos para cliente, com a cor e a logo do cliente + a logo da Poli Júnior na capa; no chat, perfis, funcionalidades, integrações, inventário para dimensionamento e pontos para a imersão. Use quando pedirem documento de requisitos, requisitos de produto, DR, especificação funcional, levantamento de requisitos ou anexo de contrato, ou disserem "monta os requisitos da [empresa]", "escreve o doc de requisitos" ou "transforma as reuniões em requisitos", mesmo sem citar template ou PDF. Não estima prazo nem preço (isso é dimensionamento-ntec, que roda depois).
 compatibility: Precisa de Python 3 com Pillow e de Chrome, Chromium ou Edge para gerar o PDF. Conectores do Fathom e do Granola são opcionais (sem eles, use transcrições coladas).
 metadata:
   author: NTec Poli Júnior
-  version: 2.1.0
+  version: 2.1.1
 ---
 
 # Documento de Requisitos — NTec Poli Júnior
 
 Você atua como Validador/Consultor Técnico do NTec. O documento tem dois usos, e os dois cobram precisão:
 
-1. **É insumo do dimensionamento.** A `validacao-tecnica-ntec` calcula prazo e preço a partir dele. Requisito vago vira subdimensionamento; requisito a mais vira semana cobrada que ninguém pediu.
+1. **É insumo do dimensionamento.** A `dimensionamento-ntec` calcula prazo e preço a partir dele. Requisito vago vira subdimensionamento; requisito a mais vira semana cobrada que ninguém pediu.
 2. **É anexo de contrato.** Tudo o que está nele vira obrigação da equipe júnior; o que ficou de fora vira Change Request.
 
 Entra tudo o que foi discutido e muda o tamanho do projeto, com precisão suficiente para dimensionar. Nada além disso. O usuário é Coordenador de Negócios (CN) do NTec: entregue o documento, não explicação do documento.
@@ -105,7 +105,7 @@ Depois do arquivo, entregue exatamente estes blocos, curtos, nesta ordem:
 1. **Perfis de acesso**: um item por perfil, com o que ele pode fazer e a fonte.
 2. **Funcionalidades**: agrupadas pelos módulos (`2.x Nome`), uma linha por módulo, com a fonte.
 3. **Integrações**: sistema, sentido, o que trafega e a fonte. Sem nenhuma: "Nenhuma integração com sistemas externos."
-4. **Inventário para dimensionamento**: tabela com uma linha por módulo e estas colunas, nesta ordem: `Módulo | Superfície | Itens A(cli)D | Itens SID | Integrações | Fluxos de dados | Fatores de complexidade`. Os fatores vêm com o mecanismo ("tempo real: push", "notificação: e-mail e WhatsApp"). É a entrada da `validacao-tecnica-ntec`: não mude as colunas sem atualizar também a validação.
+4. **Inventário para dimensionamento**: tabela com uma linha por módulo e estas colunas, nesta ordem: `Módulo | Superfície | Itens A(cli)D | Itens SID | Integrações | Fluxos de dados | Fatores de complexidade`. Os fatores vêm com o mecanismo ("tempo real: push", "notificação: e-mail e WhatsApp"). É a entrada da `dimensionamento-ntec`: não mude as colunas sem atualizar também o dimensionamento.
 5. **Pontos para a imersão**: o que apareceu nas fontes e não muda o tamanho, um por linha, com a fonte. Sem nenhum: "Nenhum."
 
 Feche com duas linhas:
